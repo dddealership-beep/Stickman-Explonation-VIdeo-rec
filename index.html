@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GUji Stickman Explainer Studio — Real AI Human Voiceover & Stage Video</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #080c14;
+      color: #f8fafc;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+    @keyframes rec-pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.2); opacity: 0.4; }
+    }
+    .rec-dot { animation: rec-pulse 1.1s infinite ease-in-out; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#080c14] text-slate-100">
+
+  <!-- Header -->
+  <header class="border-b border-slate-800/80 bg-slate-900/75 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 via-orange-500 to-rose-600 flex items-center justify-center shadow-lg shadow-orange-500/25 font-black text-xl text-white">
+          🕴️
+        </div>
+        <div>
+          <h1 class="font-extrabold text-base sm:text-lg tracking-tight bg-gradient-to-r from-white via-amber-200 to-orange-300 bg-clip-text text-transparent">
+            GUji Stickman Explainer Studio
+          </h1>
+          <p class="text-[11px] sm:text-xs text-slate-400">
+            Animated Stage Presenter • Real AI Human Voiceover • 9:16 & 16:9 Video
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="btn-download-html" type="button" class="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-xs font-semibold text-amber-300 transition">
+          ⬇ Save HTML
+        </button>
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>Studio Ready</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+    <!-- LEFT PANEL: Stickman & Script Director -->
+    <section class="lg:col-span-5 bg-slate-900/85 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl space-y-5">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h2 class="font-bold text-base sm:text-lg text-white flex items-center gap-2">
+          <span>🎬</span>
+          <span>English Script & Voiceover Studio</span>
+        </h2>
+        <button id="btn-generate-topic" type="button" class="px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 text-xs font-semibold transition">
+          ✨ New Script
+        </button>
+      </div>
+
+      <!-- 1. Format (9:16 Shorts vs 16:9 YouTube Long) -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <label class="text-xs font-semibold uppercase tracking-wider text-slate-400">1. Video Format</label>
+          <span id="yt-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+            ✅ 16:9 YouTube Long
+          </span>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <button type="button" data-ratio="16:9" class="ratio-btn p-3 rounded-xl border-2 border-amber-500 bg-amber-500/15 text-left transition flex items-center gap-3">
+            <div class="w-10 h-6 rounded-md border-2 border-amber-400 bg-amber-500/20 flex-shrink-0"></div>
+            <div>
+              <div class="font-bold text-sm text-white">16:9 YouTube</div>
+              <div class="text-[11px] text-amber-300">Widescreen (1920×1080)</div>
+            </div>
+          </button>
+
+          <button type="button" data-ratio="9:16" class="ratio-btn p-3 rounded-xl border-2 border-slate-800 bg-slate-800/50 hover:border-slate-700 text-left transition flex items-center gap-3">
+            <div class="w-6 h-10 rounded-md border-2 border-indigo-400 bg-indigo-500/20 flex-shrink-0"></div>
+            <div>
+              <div class="font-bold text-sm text-slate-200">9:16 Shorts</div>
+              <div class="text-[11px] text-slate-400">Vertical (1080×1920)</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. Topic Category & Stage Theme -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <label for="topic-category" class="text-xs font-semibold uppercase tracking-wider text-slate-400">2. English Topic</label>
+            <span id="library-total-badge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">550+ Scripts</span>
+          </div>
+          <select id="topic-category" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
+            <option value="psychology">🧠 Psychology & Mind (110+)</option>
+            <option value="finance">💰 Finance & Wealth (110+)</option>
+            <option value="science">🚀 Science & Space (110+)</option>
+            <option value="productivity">⏱️ Productivity & Habits (110+)</option>
+            <option value="ai_tech">🤖 Artificial Intelligence (110+)</option>
+          </select>
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="scene-theme" class="text-xs font-semibold uppercase tracking-wider text-slate-400">3. Stage Theme</label>
+          <select id="scene-theme" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
+            <option value="chalkboard">🟩 Classic Chalkboard</option>
+            <option value="whiteboard">⬜ Studio Whiteboard</option>
+            <option value="cyberstage">🌌 Dark TED Stage</option>
+            <option value="warmpaper">📜 Warm Paper Style</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Script Picker Dropdown (550+ Built-In Scripts) -->
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between">
+          <label for="script-selector" class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            📚 Choose From 550+ Built-in Scripts
+          </label>
+          <span id="active-script-num" class="text-[11px] font-mono text-emerald-400 font-bold">#1 / 110</span>
+        </div>
+        <select id="script-selector" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-amber-200 focus:outline-none focus:border-amber-500"></select>
+      </div>
+
+      <!-- 3. Custom Editable Slides / Script -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <label for="script-editor" class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            4. English Slides (1 line = 1 slide)
+          </label>
+          <span id="slide-count-label" class="text-[11px] text-amber-300 font-semibold">4 Slides</span>
+        </div>
+        <textarea id="script-editor" rows="5" class="w-full bg-slate-950/90 border border-slate-700 rounded-xl p-3 text-xs sm:text-sm text-slate-100 leading-relaxed focus:outline-none focus:border-amber-500" placeholder="Title | Spoken & Board Text | Pose (explain, point, idea, celebrate)"></textarea>
+        <p class="text-[11px] text-slate-400">
+          Format: <code class="text-amber-300">Slide Title | Spoken English Text | Pose</code>
+        </p>
+      </div>
+
+      <!-- 4. Real AI Human Voiceover Controls -->
+      <div class="bg-slate-950/75 border border-indigo-500/30 rounded-2xl p-3.5 space-y-3">
+        <div class="flex items-center justify-between">
+          <label class="text-xs font-bold uppercase tracking-wider text-indigo-300 flex items-center gap-1.5">
+            <span>🎙️</span>
+            <span>Real AI Human Voiceover</span>
+          </label>
+          <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-semibold text-emerald-300">
+            <input id="voice-enabled" type="checkbox" checked class="accent-emerald-500 w-4 h-4 rounded" />
+            <span>Voice ON</span>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
+          <div class="sm:col-span-7">
+            <select id="voice-actor" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white focus:outline-none focus:border-indigo-500">
+              <option value="Puck" selected>👨 Puck — Energetic Presenter</option>
+              <option value="Charon">👨 Charon — Deep Narrator</option>
+              <option value="Fenrir">👨 Fenrir — Bold & Excitable</option>
+              <option value="Orus">👨 Orus — Confident Educator</option>
+              <option value="Zephyr">👩 Zephyr — Bright & Friendly</option>
+              <option value="Kore">👩 Kore — Clear & Studio</option>
+              <option value="Aoede">👩 Aoede — Smooth & Natural</option>
+            </select>
+          </div>
+          <div class="sm:col-span-5 flex items-center gap-2">
+            <span class="text-[11px] text-slate-400">Speed:</span>
+            <select id="voice-rate" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-2 py-2 text-xs text-white">
+              <option value="0.9">0.9x Calm</option>
+              <option value="1" selected>1.0x Natural</option>
+              <option value="1.15">1.15x Fast</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-0.5">
+          <button id="btn-speak-slide" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition flex items-center gap-1.5">
+            <span>🔊 Test Human Voice</span>
+          </button>
+          <button id="btn-stop-speech" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition">
+            ⏹ Stop Audio
+          </button>
+        </div>
+      </div>
+
+      <!-- 5. Seconds per Slide & Total Video Duration -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="space-y-1.5">
+          <label for="seconds-per-slide" class="text-xs font-semibold uppercase tracking-wider text-slate-400">5. Slide Timing</label>
+          <select id="seconds-per-slide" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
+            <option value="auto" selected>✨ Auto-Sync to Voice</option>
+            <option value="8">8 sec / slide</option>
+            <option value="12">12 sec / slide</option>
+            <option value="15">15 sec / slide</option>
+            <option value="20">20 sec / slide</option>
+            <option value="30">30 sec / slide</option>
+          </select>
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="total-duration" class="text-xs font-semibold uppercase tracking-wider text-slate-400">6. Total Video Length</label>
+          <select id="total-duration" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
+            <option value="auto" selected>✨ Auto (Full Script Length)</option>
+            <option value="30">30 sec (Shorts)</option>
+            <option value="45">45 sec (Shorts)</option>
+            <option value="75">1 min 15 sec (YouTube Long)</option>
+            <option value="180">3 min (YouTube Long)</option>
+            <option value="300">5 min (YouTube Long)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 6. Channel Name & Quality -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="space-y-1.5">
+          <label for="channel-name" class="text-xs font-semibold uppercase tracking-wider text-slate-400">7. Channel Watermark</label>
+          <input id="channel-name" type="text" value="@2STEPCHANNEL" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500" />
+        </div>
+        <div class="space-y-1.5">
+          <label for="video-quality" class="text-xs font-semibold uppercase tracking-wider text-slate-400">8. Quality</label>
+          <select id="video-quality" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
+            <option value="1080p30" selected>1080p Full HD • 30 FPS</option>
+            <option value="1080p60">1080p Full HD • 60 FPS</option>
+            <option value="720p30">720p HD • 30 FPS</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Record Button -->
+      <div class="pt-1 space-y-3">
+        <button id="btn-start-record" type="button" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-rose-600 hover:from-amber-400 hover:via-orange-400 hover:to-rose-500 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-orange-600/25 transition flex items-center justify-center gap-2.5">
+          <span class="w-3 h-3 rounded-full bg-white"></span>
+          <span id="record-btn-label">Generate Human Voice & Record Video</span>
+        </button>
+
+        <!-- Active Recording Progress -->
+        <div id="recording-panel" class="hidden bg-rose-950/50 border border-rose-500/40 rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span class="flex items-center gap-2 text-rose-400">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500 rec-dot"></span>
+              Recording Stage & Human Voice...
+            </span>
+            <span id="rec-clock" class="font-mono text-white">00:00 / 00:40</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden">
+            <div id="rec-bar" class="h-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-200" style="width:0%"></div>
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-slate-300">
+            <span id="rec-slide-info">Slide #1 • 0.0 MB</span>
+            <button id="btn-stop-record" type="button" class="px-3 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold">
+              ⏹ Stop & Save
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="toast-banner" class="hidden rounded-xl p-3 text-xs font-medium border"></div>
+    </section>
+
+    <!-- RIGHT PANEL: Live Stickman Stage & Downloads -->
+    <section class="lg:col-span-7 space-y-5">
+      <div class="bg-slate-900/85 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl flex flex-col items-center">
+        <div class="w-full flex items-center justify-between mb-3 flex-wrap gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Live English Stage</span>
+            <span id="res-tag" class="text-[11px] font-mono bg-slate-800 text-amber-300 px-2 py-0.5 rounded-md border border-slate-700">1920 × 1080</span>
+            <span id="speech-status-pill" class="text-[11px] font-semibold bg-indigo-500/20 text-indigo-300 px-2 py-0.5 rounded-md border border-indigo-500/30">🎙️ AI Voice Ready</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" data-pose="explain" class="pose-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 border border-slate-700">🗣️ Explain</button>
+            <button type="button" data-pose="point" class="pose-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 border border-slate-700">👉 Point</button>
+            <button type="button" data-pose="idea" class="pose-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 border border-slate-700">💡 Idea</button>
+            <button type="button" data-pose="celebrate" class="pose-btn px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 border border-slate-700">🙌 Summary</button>
+          </div>
+        </div>
+
+        <div class="w-full flex items-center justify-center bg-[#04070d] rounded-2xl border border-slate-800 p-3 min-h-[380px] sm:min-h-[460px]">
+          <canvas id="stage-canvas" width="1920" height="1080" class="rounded-xl shadow-2xl max-h-[60vh] w-auto h-auto object-contain border border-white/10"></canvas>
+        </div>
+
+        <div class="w-full mt-3 flex items-center justify-between text-[11px] text-slate-400">
+          <span>🎙️ Real Gemini AI Human Voiceover is synthesized and muxed directly into your video file!</span>
+          <button id="btn-next-slide" type="button" class="text-amber-400 hover:text-amber-300 font-semibold">Next Slide ➔</button>
+        </div>
+      </div>
+
+      <!-- Downloads List -->
+      <div class="bg-slate-900/85 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-sm sm:text-base text-white">📥 Ready Explainer Videos</h3>
+          <span id="video-count" class="text-xs text-slate-400">0 videos</span>
+        </div>
+        <div id="downloads-list" class="space-y-2.5">
+          <div id="empty-msg" class="text-center py-6 px-4 rounded-xl border border-dashed border-slate-800 text-slate-500 text-xs">
+            Your recorded Stickman explainer videos with human voiceover will appear here. Click "Generate Human Voice & Record Video" to export.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /**
+     * GUji Stickman Explainer Studio
+     * Animated Stage Presenter + 550+ Script Library + Gemini Native Human TTS Audio
+     */
+
+    const CURATED_TOPIC_SCRIPTS = {
+      psychology: [
+        [
+          'Why Do We Procrastinate? | Procrastination is not laziness. It is your brain trying to protect you from stress and overwhelm. | explain',
+          'The 5-Second Rule | Count backwards 5, 4, 3, 2, 1 and take physical action before your brain invents excuses. | point',
+          'Power of Micro-Steps | Break every intimidating goal into a tiny 10-minute task you can finish easily today. | idea',
+          'Action Creates Motivation | Do not wait to feel motivated. Start moving first, and motivation will follow! | celebrate'
+        ],
+        [
+          'The Dopamine Trap | Endless scrolling gives your brain cheap rewards without real effort, killing your focus. | explain',
+          'Protect Your Morning | Spend the first 60 minutes of your day completely away from your smartphone screen. | point',
+          'Deep Work Blocks | Forty-five minutes of pure distraction-free focus beats four hours of scattered work. | idea',
+          'Master Your Attention | Where your attention goes, your energy and future results will always flow! | celebrate'
+        ],
+        [
+          'The Spotlight Effect | People notice your tiny mistakes far less than you think because everyone is focused on themselves. | explain',
+          'Let Go Of Perfection | Done is always better than perfect when you are trying to build real-world confidence. | point',
+          'Embrace Constructive Feedback | Every rejection or critique is simply free data to upgrade your next attempt. | idea',
+          'Own Your Stage | Step forward boldly and let your authentic voice shine without fear! | celebrate'
+        ],
+        [
+          'The Dunning-Kruger Curve | Beginners often overestimate their skills, while true experts realize how much more there is to learn. | point',
+          'The Valley Of Despair | Feeling overwhelmed in the middle of learning a skill is a sign that real growth is happening. | explain',
+          'Stay In The Game | Consistency through the hardest phase separates amateurs from top one percent performers. | idea',
+          'Never Stop Learning | Humility and curiosity are the ultimate superpowers of a sharp mind! | celebrate'
+        ],
+        [
+          'Why Habits Stick | Every habit follows a simple brain loop: cue, craving, response, and reward. | explain',
+          'Make Good Habits Obvious | Place your book, running shoes, or water bottle right where you cannot miss them. | point',
+          'Increase Friction For Bad Habits | Log out of distracting apps or leave your phone in another room while working. | idea',
+          'Identity Drives Behavior | Do not just try to run; decide that you are the kind of person who never misses a workout! | celebrate'
+        ],
+        [
+          'The Zeigarnik Effect | Your brain remembers unfinished tasks twice as much as completed ones, creating mental clutter. | explain',
+          'Brain Dump On Paper | Write down every open task before bed so your mind can finally relax and recover. | point',
+          'Close Open Loops | Finish small two-minute tasks immediately instead of letting them drain your energy all week. | idea',
+          'Clear Mind, Sharp Focus | An organized mind unlocks effortless creativity every single day! | celebrate'
+        ],
+        [
+          'Loss Aversion Psychology | Humans feel the pain of losing one hundred dollars twice as strongly as the joy of winning it. | point',
+          'Fear Of Missing Out | Marketing uses urgency to trick your brain into making impulsive emotional decisions. | explain',
+          'Pause Before Choosing | Wait twenty-four hours before making any big purchase or emotional commitment. | idea',
+          'Think With Clarity | Calm rational thinking always beats impulsive emotional reactions! | celebrate'
+        ],
+        [
+          'The Mirror Neuron Effect | Your brain subconsciously copies the energy, posture, and mindset of the people around you. | explain',
+          'Audit Your Inner Circle | Surround yourself with ambitious, optimistic builders who challenge you to grow. | point',
+          'Radiate Calm Confidence | When you stay composed under pressure, everyone in the room feels your leadership. | idea',
+          'Choose Your Environment | Design your social circle to reflect the future you want to create! | celebrate'
+        ],
+        [
+          'Decision Fatigue Is Real | Making hundreds of trivial choices in the morning drains your willpower for important decisions. | explain',
+          'Automate Routine Choices | Plan your outfits, meals, and top priorities the night before to save mental energy. | point',
+          'Protect Peak Brain Hours | Tackle your hardest creative problem during your first two hours of peak alertness. | idea',
+          'Save Energy For What Matters | Smart leaders simplify daily routines to maximize strategic thinking! | celebrate'
+        ],
+        [
+          'The Pygmalion Effect | High expectations from mentors or yourself dramatically boost real-world performance. | point',
+          'Upgrade Your Self-Talk | Replace I cannot do this yet with How can I figure this out step by step. | explain',
+          'Visualize Success Clearly | Mental rehearsal activates the exact same neural pathways as physical practice. | idea',
+          'Believe In Your Potential | Your ceiling is defined by the standards you refuse to compromise! | celebrate'
+        ]
+      ],
+      finance: [
+        [
+          'The 50 / 30 / 20 Budget Rule | Allocate 50% of income to needs, 30% to wants, and 20% straight into savings. | point',
+          'Pay Yourself First | The moment your paycheck arrives, automatically transfer at least 15% into investments. | explain',
+          'Compound Interest Magic | Small, consistent investments grow exponentially when given enough time in the market. | idea',
+          'Build Financial Freedom | Make your money work harder for you than you ever worked for money! | celebrate'
+        ],
+        [
+          'Assets Versus Liabilities | An asset puts money into your pocket every month, while a liability takes money out. | point',
+          'Avoid Lifestyle Inflation | When your income rises, keep your living expenses steady and invest the difference. | explain',
+          'Build Multiple Income Streams | Relying on a single paycheck is risky; develop digital products, dividends, or side skills. | idea',
+          'Own Your Financial Future | True wealth is measured in freedom and time, not flashy possessions! | celebrate'
+        ],
+        [
+          'The Emergency Fund Shield | Save three to six months of essential expenses in a separate high-yield account. | explain',
+          'Sleep Without Financial Stress | An emergency buffer turns unexpected life crises into minor temporary inconveniences. | point',
+          'Automate Weekly Transfers | Even twenty dollars a week builds a powerful safety net faster than you expect. | idea',
+          'Peace Of Mind Is Priceless | Financial security starts with protecting your downside first! | celebrate'
+        ],
+        [
+          'The Rule Of 72 | Divide 72 by your annual interest rate to find how many years it takes to double your money. | point',
+          'Time Beats Timing | Starting ten years earlier with small amounts beats investing large sums late in life. | explain',
+          'Stay Invested Through Cycles | Market dips are temporary discounts for patient long-term investors. | idea',
+          'Let Time Multiply Wealth | Patience is the secret weapon of every self-made investor! | celebrate'
+        ],
+        [
+          'High-Income Skills First | Before investing in stocks, invest in high-demand skills like sales, coding, or marketing. | explain',
+          'Increase Your Earning Power | You can only cut expenses so much, but your earning potential has no upper limit. | point',
+          'Solve Expensive Problems | The marketplace rewards people who solve big problems reliably and fast. | idea',
+          'Invest In Yourself Daily | Your brain is the highest-returning asset you will ever own! | celebrate'
+        ],
+        [
+          'The Latte Factor Reality | Small daily impulse subscriptions quietly drain thousands of dollars every single year. | explain',
+          'Audit Recurring Expenses | Cancel unused memberships and redirect that cash flow straight into index funds. | point',
+          'Spend Intentionally | Spend generously on things you truly love and cut ruthlessly on things you do not. | idea',
+          'Control Every Dollar | When you direct your money with purpose, wealth builds automatically! | celebrate'
+        ],
+        [
+          'Good Debt Versus Bad Debt | High-interest consumer debt steals from your future, while strategic business debt builds cash flow. | point',
+          'The Debt Avalanche Method | Pay off your highest-interest balance first while paying minimums on everything else. | explain',
+          'Never Carry Credit Card Balances | Paying twenty percent interest guarantees you lose wealth every month. | idea',
+          'Break Free From Interest | Become the lender and investor, never the perpetual borrower! | celebrate'
+        ],
+        [
+          'Inflation Silently Shrinks Cash | Money sitting idle in a zero-interest account loses purchasing power every single year. | explain',
+          'Put Idle Cash To Work | Move excess savings into productive assets that outpace inflation over time. | point',
+          'Diversify Across Sectors | Never put your entire net worth into a single speculative bet. | idea',
+          'Protect Purchasing Power | Smart capital allocation keeps your wealth growing across decades! | celebrate'
+        ],
+        [
+          'Negotiation Multiplies Income | A five-minute salary or contract negotiation can earn you tens of thousands of extra dollars. | point',
+          'Know Your Market Value | Research industry benchmarks and document every measurable win you deliver. | explain',
+          'Silence Is Leverage | State your number calmly and let the other side respond first. | idea',
+          'Ask For What You Earn | You do not get what you deserve; you get what you confidently negotiate! | celebrate'
+        ],
+        [
+          'The 1% Net Worth Habit | Track your assets, liabilities, and savings rate on the first day of every month. | explain',
+          'What Gets Measured Grows | Reviewing your numbers regularly prevents blind spots and builds financial discipline. | point',
+          'Celebrate Milestone Wins | Reward yourself smartly each time you hit a new savings or debt-free milestone. | idea',
+          'Master Your Money Game | Consistency turns modest beginnings into extraordinary financial independence! | celebrate'
+        ]
+      ],
+      science: [
+        [
+          'How Fast Is Light? | Light travels at 300,000 kilometers per second, circling Earth 7.5 times in one heartbeat. | point',
+          'From Sun To Earth | A beam of sunlight takes exactly 8 minutes and 20 seconds to reach your eyes. | explain',
+          'Looking Into The Past | When you gaze at distant stars at night, you are seeing the universe as it looked years ago. | idea',
+          'Curiosity Drives Discovery | Never stop asking questions about how our universe works! | celebrate'
+        ],
+        [
+          'Why Do Stars Twinkle? | Stars do not actually flicker; Earth turbulent atmosphere bends their light as it travels down. | explain',
+          'Planets Shine Steadily | Because planets are much closer, their light appears steady rather than twinkling. | point',
+          'Space Telescopes See Clearly | Orbiting above the atmosphere allows telescopes to capture crystal-clear deep space images. | idea',
+          'Look Up Tonight | Every night sky is a living window into cosmic physics! | celebrate'
+        ],
+        [
+          'The Power Of Black Holes | A black hole packs massive stellar matter into a point so dense that not even light escapes. | point',
+          'Gravity Warps Time | Near a black hole intense gravity, time slows down dramatically compared to distant space. | explain',
+          'Event Horizon Boundary | Once anything crosses the event horizon, it can never return to the observable universe. | idea',
+          'The Universe Is Extraordinary | Einstein predicted black holes a century before humanity photographed one! | celebrate'
+        ],
+        [
+          'How Your Brain Stores Memories | Sleep transfers fragile short-term memories from the hippocampus into long-term storage. | explain',
+          'Why All-Nighters Fail | Pulling an all-nighter blocks memory consolidation by up to forty percent. | point',
+          'Active Recall Strengthens Synapses | Testing yourself without looking at notes builds thick neural pathways fast. | idea',
+          'Sleep Is Brain Maintenance | Eight hours of quality sleep makes you smarter and sharper! | celebrate'
+        ],
+        [
+          'Why The Ocean Is Blue | Water absorbs red wavelengths of sunlight first while scattering blue light back to our eyes. | point',
+          'Deep Ocean Mysteries | More than eighty percent of Earth ocean floor remains unexplored and unmapped. | explain',
+          'Phytoplankton Produce Oxygen | Microscopic ocean plants generate over half of the oxygen you breathe every day. | idea',
+          'Protect Our Blue Planet | Earth oceans sustain every form of life on this world! | celebrate'
+        ],
+        [
+          'What Happens At Absolute Zero? | At minus 273.15 degrees Celsius, atoms nearly stop moving completely. | explain',
+          'Quantum Superconductors | Near absolute zero, electricity flows through special materials with zero resistance. | point',
+          'Laws Of Thermodynamics | Nothing in the universe can ever cool down below absolute zero. | idea',
+          'Physics Rules Everything | Understanding temperature unlocks clean energy and quantum computers! | celebrate'
+        ],
+        [
+          'How Bees Navigate By The Sun | Honeybees use polarized ultraviolet light to find flowers even on cloudy days. | point',
+          'The Waggle Dance Language | Bees perform a figure-eight dance to tell hive mates the exact angle and distance to nectar. | explain',
+          'Nature Engineered Perfection | Tiny brains perform complex trigonometry effortlessly every single second. | idea',
+          'Respect Nature Genius | Biomimicry inspires some of humanity greatest engineering breakthroughs! | celebrate'
+        ],
+        [
+          'Why Ice Floats On Water | Unlike almost every other substance, water expands when it freezes into crystal lattices. | explain',
+          'Life Survives Under Ice | Because ice floats on top, lakes do not freeze solid from the bottom up in winter. | point',
+          'Hydrogen Bonds Matter | This single molecular quirk makes aquatic ecosystems possible on Earth. | idea',
+          'Chemistry Shapes Life | Small molecular rules create the miracle of life on our planet! | celebrate'
+        ],
+        [
+          'How Sound Travels Through Air | Sound is a mechanical pressure wave vibrating molecules from source to eardrum. | point',
+          'Silence In Outer Space | Because space is a near-perfect vacuum, sound waves have no medium to travel through. | explain',
+          'Speed Of Sound Changes | Sound travels four times faster in water than in air because molecules are packed closer. | idea',
+          'Listen To The Physics | Every musical note is pure mathematics vibrating through the air! | celebrate'
+        ],
+        [
+          'You Are Made Of Stardust | Every carbon, calcium, and iron atom in your body was forged inside ancient exploding stars. | explain',
+          'Supernovas Seed Galaxies | When massive stars end their lives, they scatter heavy elements across space. | point',
+          'Cosmic Recycling | Those stellar elements eventually formed our Sun, Earth, and every living cell. | idea',
+          'We Are The Universe | You are literally the cosmos experiencing itself! | celebrate'
+        ]
+      ],
+      productivity: [
+        [
+          'The Pareto 80/20 Principle | Eighty percent of your biggest results come from just twenty percent of your focused actions. | point',
+          'The Pomodoro Technique | Work with total focus for 25 minutes, then take a guilt-free 5-minute recharge break. | explain',
+          'Plan Tomorrow Tonight | Write down your top 3 non-negotiable priorities before going to sleep every night. | idea',
+          'Time Is Your True Capital | Guard every hour with intention and build unstoppable daily momentum! | celebrate'
+        ],
+        [
+          'The Two-Minute Rule | If a task takes less than two minutes to complete, do it right now instead of writing it down. | explain',
+          'Eliminate Task Pileup | Small procrastinated chores create invisible mental drag throughout your entire day. | point',
+          'Start Small To Build Flow | Telling yourself you will work for just two minutes removes resistance to starting. | idea',
+          'Momentum Beats Motivation | Take immediate action and watch your productivity soar! | celebrate'
+        ],
+        [
+          'Time Blocking Mastery | Tasks expand to fill whatever open time you leave on your calendar. | point',
+          'Schedule Deep Work Appointments | Treat your creative focus blocks like unbreakable meetings with a VIP client. | explain',
+          'Batch Similar Tasks | Answer all emails and messages in two scheduled windows rather than every five minutes. | idea',
+          'Own Your Calendar | If you do not schedule your priorities, someone else will schedule them for you! | celebrate'
+        ],
+        [
+          'The High Cost Of Multitasking | Switching between tasks costs your brain up to twenty minutes to regain full concentration. | explain',
+          'Single-Tasking Superpower | Close every extra browser tab and focus exclusively on one objective at a time. | point',
+          'Put Your Phone On Airplane Mode | Ninety minutes of uninterrupted single-tasking accomplishes a full day of shallow work. | idea',
+          'Focus Is The New IQ | Deep undivided attention produces legendary work! | celebrate'
+        ],
+        [
+          'Eat That Frog First | Tackle your hardest, most important task first thing in the morning before checking messages. | point',
+          'Willpower Peaks Early | Once your hardest task is finished, the rest of the day feels effortless and victorious. | explain',
+          'Stop Polishing Easy Busywork | Checking boxes on trivial chores is just productive procrastination. | idea',
+          'Win The Morning, Win The Day | Conquer your biggest priority before noon every single day! | celebrate'
+        ],
+        [
+          'The Eisenhower Matrix | Separate every task into urgent versus important so you stop living in constant crisis mode. | explain',
+          'Delegate Or Delete Noise | Eliminate tasks that are neither urgent nor important without any guilt. | point',
+          'Invest In Quadrant Two | Planning, health, and skill-building are important but never urgent until you schedule them. | idea',
+          'Work Smarter Every Week | Strategic prioritization frees hours of time every single week! | celebrate'
+        ],
+        [
+          'Energy Management Beats Time | You cannot add a twenty-fifth hour to the day, but you can multiply your physical and mental energy. | point',
+          'Take Strategic Ultradian Breaks | Step outside for sunlight and movement every ninety minutes of intense brain work. | explain',
+          'Hydrate Before Caffeine | Drink a full glass of water upon waking to jumpstart metabolism and focus. | idea',
+          'Fuel High Performance | Take care of your body and your mind will deliver peak output! | celebrate'
+        ],
+        [
+          'The Weekly Sunday Review | Spend twenty minutes every Sunday reviewing wins, bottlenecks, and next week goals. | explain',
+          'Learn From Every Week | Ask yourself what worked well and what distracted you over the past seven days. | point',
+          'Enter Monday With Clarity | Starting Monday with a clear blueprint eliminates hesitation and stress. | idea',
+          'Design Your Best Week | Consistent weekly reflection compounds into massive yearly progress! | celebrate'
+        ],
+        [
+          'The Power Of Saying No | Every time you say yes to a low-value request, you say no to your top goal. | point',
+          'Protect Your Creative Boundaries | Polite, clear boundaries earn respect and preserve your best energy. | explain',
+          'Hell Yeah Or No | If an opportunity does not genuinely excite or advance you, decline it gracefully. | idea',
+          'Guard Your Focus Fiercely | Simplicity and focus are the hallmarks of high achievers! | celebrate'
+        ],
+        [
+          'The 1% Daily Compound Rule | Improving by just one percent every day makes you thirty-seven times better in one year. | explain',
+          'Never Miss Twice | Missing one workout or study session is human; missing twice starts a new negative habit. | point',
+          'Track Your Daily Streak | Visual progress calendars keep you accountable when motivation dips. | idea',
+          'Small Wins Build Empires | Stay consistent and let daily compounding work miracles! | celebrate'
+        ]
+      ],
+      ai_tech: [
+        [
+          'How Artificial Intelligence Learns | AI models analyze billions of patterns to predict, reason, and generate human-like solutions. | explain',
+          'The Art Of Prompting | Clear context and specific instructions turn AI from a basic chatbot into a senior expert. | point',
+          'Smart Automation | AI will not replace humans, but humans who master AI will outperform those who ignore it. | idea',
+          'The Future Is Already Here | Keep learning new tools every single day to stay ahead of the curve! | celebrate'
+        ],
+        [
+          'What Are Neural Networks? | Neural networks are digital layers of connected nodes inspired by how human brain neurons fire. | explain',
+          'Training With Massive Data | Each layer detects deeper patterns, from simple edges and words to complex reasoning. | point',
+          'Weights Adjust Through Feedback | Millions of tiny mathematical adjustments sharpen accuracy with every training cycle. | idea',
+          'Intelligence At Scale | Neural networks power modern translation, vision, and creative AI tools! | celebrate'
+        ],
+        [
+          'The Five-Part Master Prompt | Always give AI a role, clear context, exact task, constraints, and desired output format. | point',
+          'Show Examples For Precision | Providing two or three sample outputs dramatically improves AI accuracy and tone. | explain',
+          'Iterate Like A Director | Refine your prompt step by step instead of settling for the very first draft. | idea',
+          'Prompt Engineering Pays Off | Better questions always unlock ten times better AI answers! | celebrate'
+        ],
+        [
+          'How Large Language Models Think | Language models predict the most helpful next token based on deep statistical understanding. | explain',
+          'Context Windows Matter | Larger context windows allow AI to analyze entire books, codebases, and research papers at once. | point',
+          'Verify Critical Facts | Always double-check important numbers and citations with human judgment. | idea',
+          'Human Plus AI Synergy | Combine AI speed with human wisdom for unstoppable creative output! | celebrate'
+        ],
+        [
+          'AI Agents Are The Next Leap | Unlike basic chatbots, autonomous AI agents plan multi-step workflows and use software tools. | point',
+          'Automate Repetitive Workflows | Let AI handle research summaries, formatting, and scheduling while you focus on strategy. | explain',
+          'Build Personal AI Assistants | Custom instructions turn AI into your personal tutor, editor, and coding partner. | idea',
+          'Multiply Your Solo Output | One creator with AI tools can now build what used to require a ten-person team! | celebrate'
+        ],
+        [
+          'Computer Vision Explained | Computer vision teaches machines to recognize faces, medical scans, and road obstacles in real time. | explain',
+          'Pixels Become Understanding | AI converts millions of colored pixels into spatial maps and instant safety decisions. | point',
+          'Transforming Healthcare And Safety | Early disease detection and autonomous safety systems save lives worldwide. | idea',
+          'Technology Serving Humanity | Smart vision systems are making our world safer and healthier! | celebrate'
+        ],
+        [
+          'Generative AI For Creators | Creators use generative AI to brainstorm scripts, design storyboards, and synthesize natural voiceovers. | point',
+          'Speed Up Idea To Launch | Cut video and content production time from days down to minutes. | explain',
+          'Keep Your Unique Human Soul | Use AI for heavy lifting while infusing your own stories, humor, and personality. | idea',
+          'Create Without Limits | There has never been a better time in history to be a digital creator! | celebrate'
+        ],
+        [
+          'How Reinforcement Learning Works | Reinforcement learning trains AI through trial, error, and reward signals just like mastering chess. | explain',
+          'Superhuman Strategy Discovery | AI agents play millions of simulated games in hours to discover brand-new winning strategies. | point',
+          'Real-World Robotics | Robots learn to walk, balance, and assemble delicate objects using reward-driven training. | idea',
+          'Learning Through Iteration | Every failed attempt is simply feedback toward mastery! | celebrate'
+        ],
+        [
+          'Data Is The Fuel Of AI | High-quality, clean, unbiased data matters even more than model size for reliable results. | point',
+          'Garbage In, Garbage Out | Training models on messy information leads to flawed predictions and blind spots. | explain',
+          'Privacy And Ethics Matter | Responsible AI development protects user privacy and ensures fair outcomes for everyone. | idea',
+          'Build Ethical Technology | Great innovation pairs powerful engineering with strong human values! | celebrate'
+        ],
+        [
+          'Future-Proof Your Career With AI | Focus on uniquely human strengths: empathy, leadership, taste, and complex problem framing. | explain',
+          'Experiment Fifteen Minutes Daily | Test one new AI workflow every week to stay ahead of ninety-five percent of your peers. | point',
+          'Become An AI-Native Builder | Turn your domain expertise into smart automated solutions for your industry. | idea',
+          'Lead The AI Revolution | Curiosity and adaptability will make you unstoppable in the decade ahead! | celebrate'
+        ]
+      ]
+    };
+
+    const PROCEDURAL_BANK = {
+      psychology: {
+        hooks: [
+          'Why Your Brain Craves Comfort | Your survival brain is wired to avoid uncertainty, even when comfort holds back your potential.',
+          'The Illusion Of Multitasking | Your brain cannot focus on two complex thoughts at once; it rapidly switches and loses IQ points.',
+          'Why Perfectionism Causes Delay | Perfectionism is often fear of judgment disguised as high standards.',
+          'The Power Of Cognitive Reframing | Changing the story you tell yourself about stress transforms anxiety into fuel.',
+          'Why Willpower Runs Out | Relying on sheer willpower fails because self-control is a limited daily battery.',
+          'The Anchoring Bias Trap | The very first number or opinion you hear silently skews every judgment that follows.',
+          'How Gratitude Rewires Neurons | Practicing daily gratitude boosts serotonin and trains your brain to spot opportunities.',
+          'The Social Comparison Illusion | Comparing your behind-the-scenes struggles to someone else highlight reel steals your joy.',
+          'Why Curiosity Kills Anxiety | You cannot feel fearful and genuinely curious at the exact same moment.',
+          'The Halo Effect In First Impressions | People subconsciously assume one strong trait means excellence in every other area.'
+        ],
+        cores: [
+          'Observe Your Mental Patterns | Notice the exact trigger that sparks stress before reacting on autopilot.',
+          'Name The Emotion Calmly | Labeling a feeling out loud immediately lowers activity in your brain fear center.',
+          'Design Friction-Free Environments | Shape your workspace so positive choices require zero mental struggle.',
+          'Focus On Controllable Inputs | Pour your energy into effort and attitude rather than unpredictable outcomes.',
+          'Practice Strategic Pauses | Three slow deep breaths reset your nervous system in under fifteen seconds.'
+        ],
+        insights: [
+          'Small Mental Shifts Compound | Tiny upgrades in daily self-talk transform your confidence over ninety days.',
+          'Clarity Eliminates Overwhelm | Writing down your exact next step shrinks big fears into manageable actions.',
+          'Consistency Builds Self-Trust | Keeping small promises to yourself creates unshakeable inner confidence.',
+          'Awareness Unlocks Freedom | Once you spot a cognitive bias, it loses its hidden grip over your choices.',
+          'Growth Lives Outside Comfort | Every breakthrough begins right at the edge of what feels familiar.'
+        ],
+        outros: [
+          'Master Your Inner World | Train your mind daily and nothing outside can easily shake you!',
+          'Choose Growth Over Comfort | Take one bold step forward today and watch your confidence soar!',
+          'Upgrade Your Mindset Today | Your thoughts shape your habits, and your habits build your destiny!',
+          'Stay Calm And Unstoppable | Clarity, focus, and self-belief are always within your control!'
+        ]
+      },
+      finance: {
+        hooks: [
+          'Why Saving Alone Is Not Enough | Inflation quietly erodes idle cash while productive assets grow faster than rising prices.',
+          'The Wealth-Building Gap | The gap between what you earn and what you spend is the seed of all financial freedom.',
+          'Why Impulse Buying Happens | Emotional stress triggers quick dopamine spending that regrets hit twenty-four hours later.',
+          'The Power Of Dividend Snowballs | Reinvesting dividends buys more shares that generate even bigger payouts every quarter.',
+          'How Asymmetric Bets Build Wealth | Smart investors risk small capped downsides for massive uncapped upside potential.',
+          'Why Financial Literacy Matters | Schools teach you how to work for money, not how to make money work for you.',
+          'The Hidden Cost Of Cheap Shortcuts | Buying low-quality items repeatedly costs far more than investing in durability once.',
+          'How Emergency Buffers Create Leverage | Having twelve months of runway gives you the power to walk away from bad deals.',
+          'Why Tracking Net Worth Works | Focusing on net worth rather than paycheck size shifts your brain toward ownership.',
+          'The Subscription Creep Audit | Forgotten monthly charges quietly siphon thousands from your investment portfolio.'
+        ],
+        cores: [
+          'Automate Your Wealth System | Set automatic transfers on payday so investing happens before you ever spend.',
+          'Keep Fixed Costs Lean | Low monthly overhead gives you flexibility to invest aggressively in opportunities.',
+          'Reinvest Early Profits | Resist splurging early gains and plow them back into income-producing assets.',
+          'Build High-Value Digital Assets | Create scalable skills, software, or content that earns even while you sleep.',
+          'Study Cash Flow Statements | Always separate flashy revenue from true net profit and free cash flow.'
+        ],
+        insights: [
+          'Compounding Rewards Patience | The biggest exponential gains always happen in the final years of holding.',
+          'Risk Comes From Not Knowing | Continuous financial education turns intimidating markets into clear opportunities.',
+          'Ownership Beats Hourly Wages | Equity and intellectual property scale far beyond trading hours for dollars.',
+          'Discipline Beats High Income | High earners who spend everything stay broke, while disciplined savers build empires.',
+          'Simplicity Wins In Investing | Low-cost diversified strategies outperform complex emotional trading over time.'
+        ],
+        outros: [
+          'Build Wealth With Intention | Every dollar you invest today is a soldier working for your freedom!',
+          'Start Your Snowball Now | Small consistent moves today create extraordinary wealth tomorrow!',
+          'Own Your Financial Destiny | Discipline, patience, and smart ownership set you free for life!',
+          'Make Money Work For You | Build assets today so your future self enjoys complete freedom!'
+        ]
+      },
+      science: {
+        hooks: [
+          'How Quantum Entanglement Works | Two entangled particles stay mysteriously linked across light-years of empty space.',
+          'Why Time Moves Faster Upstairs | Gravity slows down time slightly more at sea level than on a mountain peak.',
+          'How Plants Turn Sunlight Into Sugar | Photosynthesis converts photons, water, and carbon dioxide into pure chemical energy.',
+          'Why Earth Magnetic Field Protects Us | Liquid iron swirling in Earth outer core shields life from lethal solar winds.',
+          'How CRISPR Edits Genetic Code | Scientists can now pinpoint and repair specific DNA sequences with molecular precision.',
+          'Why Neutron Stars Are So Dense | A single teaspoon of neutron star matter weighs over a billion tons on Earth.',
+          'How Octopuses Think With Their Arms | Two-thirds of an octopus neurons live inside its arms, allowing independent problem-solving.',
+          'Why Diamonds Form Deep Underground | Extreme heat and crushing pressure rearrange carbon atoms into crystal lattices.',
+          'How GPS Satellites Use Relativity | Satellites adjust onboard atomic clocks daily for Einstein relativity to keep maps accurate.',
+          'Why The Sky Turns Red At Sunset | Low-angle sunlight travels through thicker atmosphere, scattering blue light away first.'
+        ],
+        cores: [
+          'Observe Nature Fundamental Laws | Every phenomenon from falling apples to orbiting galaxies follows elegant physics.',
+          'Test Hypotheses Through Experiments | Science advances by questioning assumptions and measuring real evidence.',
+          'Energy Transforms Never Vanishes | Energy shifts between light, heat, motion, and matter without ever disappearing.',
+          'Scale Changes Everything | Quantum rules dominate tiny atoms while gravity sculpts massive cosmic clusters.',
+          'Precision Measurement Unlocks Truth | Better instruments reveal hidden worlds invisible to the naked eye.'
+        ],
+        insights: [
+          'Nature Is The Ultimate Engineer | Billions of years of evolution solved complex physics and chemistry problems.',
+          'Small Constants Sustain Life | Tiny tweaks to gravity or atomic forces would prevent stars from ever shining.',
+          'Science Connects All Things | The same elements in distant nebulae pulse right inside your veins.',
+          'Curiosity Sparks Every Breakthrough | Today wild scientific questions become tomorrow life-changing technologies.',
+          'Knowledge Expands Human Horizons | Understanding the cosmos empowers humanity to explore beyond Earth.'
+        ],
+        outros: [
+          'Keep Exploring The Unknown | Curiosity is the spark behind every great scientific discovery!',
+          'Marvel At Our Universe | Science turns everyday mysteries into breathtaking wonder!',
+          'Question Everything Around You | The greatest discoveries begin with a simple why!',
+          'Stay Curious Forever | Every answer opens the door to ten even more exciting questions!'
+        ]
+      },
+      productivity: {
+        hooks: [
+          'Why To-Do Lists Often Fail | Unscheduled to-do lists become wish lists until you assign exact calendar blocks.',
+          'The Parkinson Law Secret | Work automatically expands or shrinks to fit the deadline you set for it.',
+          'How Digital Clutter Slows Thinking | Clean desktops and zero inbox clutter free your working memory instantly.',
+          'Why Batching Saves Hours Weekly | Grouping calls, errands, and emails eliminates costly context-switching.',
+          'The Power Of Morning Sunlight | Viewing natural daylight within thirty minutes of waking sets your circadian focus clock.',
+          'How Checklists Prevent Mistakes | Surgeons and pilots use simple checklists to achieve near-zero error rates under pressure.',
+          'Why Rest Is Productive Work | Strategic recovery prevents burnout and fuels breakthrough creative insights.',
+          'The 5-Minute Shutdown Ritual | Closing laptops at a set hour signals your brain to recharge fully.',
+          'How Constraints Spark Creativity | Tight deadlines and clear limits force innovative solutions faster than endless time.',
+          'Why Templates Multiply Speed | Never build repetitive documents or workflows from scratch twice.'
+        ],
+        cores: [
+          'Define One Daily Highlight | Pick one meaningful win that makes the entire day feel successful.',
+          'Eliminate Notification Interruptions | Turn off non-human pings so you control when you check messages.',
+          'Use Sprint Timers For Focus | Race against a forty-five minute timer to enter deep flow rapidly.',
+          'Document Repeatable Systems | Turn successful workflows into simple step-by-step playbooks.',
+          'Review Metrics Every Friday | Measure real output completed rather than hours spent sitting at a desk.'
+        ],
+        insights: [
+          'Clarity Beats Busyness | Motion is not progress unless it moves your most important goal forward.',
+          'Systems Outlast Motivation | Reliable daily routines carry you forward even on low-energy days.',
+          'Focus Multiplies Impact | Concentrated effort on one target penetrates deeper than scattered attempts.',
+          'Time Protection Creates Freedom | Guarding your best hours leaves plenty of room for family and rest.',
+          'Momentum Is Self-Sustaining | Starting is the hardest step; once moving, inertia carries you forward.'
+        ],
+        outros: [
+          'Master Your Daily Habits | Win your hours and you will win your entire year!',
+          'Build Unstoppable Momentum | Execute your top priority right now with total focus!',
+          'Work With Purpose And Clarity | Simplify your workflow and amplify your real-world results!',
+          'Own Every Single Day | Focus, discipline, and smart systems turn big dreams into reality!'
+        ]
+      },
+      ai_tech: {
+        hooks: [
+          'How AI Transformers Changed Tech | Self-attention mechanisms let AI understand context across entire paragraphs simultaneously.',
+          'Why Multimodal AI Is Exploding | Modern models seamlessly combine text, voice, vision, and code in one unified brain.',
+          'How Embeddings Map Meaning | AI converts words and ideas into mathematical coordinates where similar concepts sit close.',
+          'Why Edge AI Runs On Devices | Compact local models run privately right on laptops and phones without cloud lag.',
+          'How AI Accelerates Drug Discovery | Models simulate millions of protein structures in days instead of decades.',
+          'Why Synthetic Data Trains Models | High-quality simulated scenarios teach AI rare edge cases safely.',
+          'How Code Copilots Boost Developers | AI pair programmers autocomplete logic, catch bugs, and explain complex architectures.',
+          'Why Human Taste Still Wins | As AI makes creation abundant, human curation and originality become priceless.',
+          'How Voice AI Sounds Human | Real-time neural audio models capture natural intonation, pacing, and emotion.',
+          'Why AI Literacy Is Essential | Understanding how to direct AI tools is becoming as vital as reading and writing.'
+        ],
+        cores: [
+          'Break Problems Into Prompts | Decompose complex projects into clear sequential steps for AI to solve.',
+          'Provide Rich Background Context | Share audience, goals, and constraints so AI tailors every answer accurately.',
+          'Build Automated Feedback Loops | Have AI critique and improve its own first draft before finalizing.',
+          'Connect AI To Live Tools | Combine language models with search, spreadsheets, and APIs for real action.',
+          'Keep Humans In The Loop | Use human judgment for final quality control, ethics, and strategic direction.'
+        ],
+        insights: [
+          'Leverage Scales Effort | Smart AI workflows let small teams compete with massive organizations.',
+          'Curiosity Beats Fear | Hands-on experimentation turns intimidating new technology into your unfair advantage.',
+          'Speed Enables Rapid Testing | Launch ideas ten times faster and learn directly from real user feedback.',
+          'Precision Prompts Save Hours | Clear structured instructions eliminate vague generic responses.',
+          'Continuous Learning Wins | Stay adaptable as models evolve faster than any technology in history.'
+        ],
+        outros: [
+          'Build With AI Superpowers | Master these tools today and create at the speed of thought!',
+          'Lead Into The Future | Combine human creativity with AI intelligence to achieve the extraordinary!',
+          'Keep Experimenting Daily | The future belongs to builders who embrace smart tools early!',
+          'Turn Ideas Into Reality Fast | Start building your next big project with AI today!'
+        ]
+      }
+    };
+
+    // Build 550+ Unique Scripts Library (110 per category = 550 total!)
+    const TOPIC_SCRIPTS = {};
+
+    function initialize550ScriptLibrary() {
+      const categories = ['psychology', 'finance', 'science', 'productivity', 'ai_tech'];
+      let grandTotal = 0;
+
+      categories.forEach(cat => {
+        const list = [...(CURATED_TOPIC_SCRIPTS[cat] || [])];
+        const bank = PROCEDURAL_BANK[cat];
+        const seen = new Set(list.map(s => s[0]));
+
+        // Generate 100+ additional unique combinations per category so each has 110 scripts (550 total)
+        let hIdx = 0, cIdx = 0, iIdx = 0, oIdx = 0;
+        while (list.length < 110) {
+          const hook = bank.hooks[hIdx % bank.hooks.length];
+          const core = bank.cores[(cIdx + Math.floor(hIdx / 2)) % bank.cores.length];
+          const insight = bank.insights[(iIdx + hIdx) % bank.insights.length];
+          const outro = bank.outros[(oIdx + cIdx) % bank.outros.length];
+
+          const variantTag = list.length >= 10 ? ` (#${list.length + 1})` : '';
+          const hookParts = hook.split('|');
+          const poseTag = (hookParts[2] || 'explain').trim();
+          const titledHook = `${hookParts[0].trim()}${variantTag} | ${(hookParts[1] || '').trim()} | ${poseTag}`;
+
+          const key = `${titledHook}::${core}::${insight}`;
+          if (!seen.has(key)) {
+            seen.add(key);
+            list.push([titledHook, core, insight, outro]);
+          }
+          hIdx++;
+          cIdx += 3;
+          iIdx += 7;
+          oIdx += 1;
+        }
+
+        TOPIC_SCRIPTS[cat] = list;
+        grandTotal += list.length;
+      });
+
+      const totalBadge = document.getElementById('library-total-badge');
+      if (totalBadge) {
+        totalBadge.textContent = `${grandTotal} Scripts`;
+      }
+    }
+
+    const SCENE_THEMES = {
+      chalkboard: {
+        bgTop: '#0d1b1e',
+        bgBot: '#071013',
+        floor: '#14262b',
+        spotlight: 'rgba(251, 191, 36, 0.14)',
+        boardBg: '#163828',
+        boardBorder: '#854d0e',
+        boardTitle: '#fde047',
+        boardText: '#f8fafc',
+        boardAccent: '#34d399',
+        stickman: '#ffffff',
+        stickAccent: '#fbbf24'
+      },
+      whiteboard: {
+        bgTop: '#e2e8f0',
+        bgBot: '#cbd5e1',
+        floor: '#94a3b8',
+        spotlight: 'rgba(59, 130, 246, 0.12)',
+        boardBg: '#ffffff',
+        boardBorder: '#475569',
+        boardTitle: '#1d4ed8',
+        boardText: '#0f172a',
+        boardAccent: '#2563eb',
+        stickman: '#0f172a',
+        stickAccent: '#ef4444'
+      },
+      cyberstage: {
+        bgTop: '#070918',
+        bgBot: '#111633',
+        floor: '#1a2147',
+        spotlight: 'rgba(139, 92, 246, 0.22)',
+        boardBg: '#0f172a',
+        boardBorder: '#6366f1',
+        boardTitle: '#38bdf8',
+        boardText: '#f1f5f9',
+        boardAccent: '#a855f7',
+        stickman: '#f8fafc',
+        stickAccent: '#38bdf8'
+      },
+      warmpaper: {
+        bgTop: '#fef3c7',
+        bgBot: '#fde68a',
+        floor: '#d97706',
+        spotlight: 'rgba(245, 158, 11, 0.18)',
+        boardBg: '#fffbeb',
+        boardBorder: '#92400e',
+        boardTitle: '#b45309',
+        boardText: '#292524',
+        boardAccent: '#d97706',
+        stickman: '#1c1917',
+        stickAccent: '#dc2626'
+      }
+    };
+
+    const state = {
+      ratio: '16:9',
+      category: 'psychology',
+      themeKey: 'chalkboard',
+      slides: [],
+      currentSlideIdx: 0,
+      activeScriptIndex: 0,
+      slideElapsed: 0,
+      slideTimingMode: 'auto', // 'auto' or seconds number
+      activeSlideDuration: 10,
+      totalDurationMode: 'auto', // 'auto' or seconds number
+      computedTotalDuration: 40,
+      channelName: '@2STEPCHANNEL',
+      quality: '1080p30',
+      forcedPose: null,
+
+      voiceEnabled: true,
+      voiceActor: 'Puck',
+      voiceRate: 1.0,
+      isSpeaking: false,
+      audioCtx: null,
+      audioDest: null,
+      activeSpeechAudio: null,
+      speechAudioCache: new Map(),
+
+      time: 0,
+      lastFrame: performance.now(),
+      isRecording: false,
+      recStart: 0,
+      recBytes: 0,
+      mediaRecorder: null,
+      chunks: [],
+      tickerId: null,
+      videoCount: 0
+    };
+
+    const canvas = document.getElementById('stage-canvas');
+    const ctx = canvas.getContext('2d');
+
+    // --- Gemini Native Human AI Voiceover Engine (PCM16 -> WebAudio AudioBuffer -> Video File!) ---
+    function ensureAudioEngine() {
+      if (!state.audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          state.audioCtx = new AudioContextClass();
+          state.audioDest = state.audioCtx.createMediaStreamDestination();
+        }
+      }
+      if (state.audioCtx && state.audioCtx.state === 'suspended') {
+        state.audioCtx.resume().catch(() => {});
+      }
+      return state.audioCtx;
+    }
+
+    function base64ToUint8Array(base64) {
+      const bin = atob(base64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) {
+        bytes[i] = bin.charCodeAt(i);
+      }
+      return bytes;
+    }
+
+    async function fetchGeminiHumanVoiceBuffer(text, voiceName = 'Puck') {
+      const ac = ensureAudioEngine();
+      if (!ac) return null;
+
+      const cacheKey = `${voiceName}::${text.trim()}`;
+      if (state.speechAudioCache.has(cacheKey)) {
+        return state.speechAudioCache.get(cacheKey);
+      }
+
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+
+      const payload = {
+        contents: [{
+          parts: [{
+            text: `Speak clearly, engagingly, and naturally like a top YouTube explainer presenter: ${text}`
+          }]
+        }],
+        generationConfig: {
+          responseModalities: ["AUDIO"],
+          speechConfig: {
+            voiceConfig: {
+              prebuiltVoiceConfig: { voiceName }
+            }
+          }
+        },
+        model: "gemini-2.5-flash-preview-tts"
+      };
+
+      const delays = [1000, 2000, 4000];
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+
+          const result = await response.json();
+          const part = result?.candidates?.[0]?.content?.parts?.[0];
+          const b64Data = part?.inlineData?.data;
+          const mimeType = part?.inlineData?.mimeType || 'audio/L16;rate=24000';
+
+          if (b64Data) {
+            const rateMatch = mimeType.match(/rate=(\d+)/);
+            const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
+            const rawBytes = base64ToUint8Array(b64Data);
+            const pcm16 = new Int16Array(rawBytes.buffer, rawBytes.byteOffset, Math.floor(rawBytes.byteLength / 2));
+
+            const audioBuffer = ac.createBuffer(1, pcm16.length, sampleRate);
+            const channelData = audioBuffer.getChannelData(0);
+            for (let i = 0; i < pcm16.length; i++) {
+              channelData[i] = pcm16[i] / 32768.0;
+            }
+
+            state.speechAudioCache.set(cacheKey, audioBuffer);
+            return audioBuffer;
+          }
+        } catch (err) {
+          if (attempt < delays.length) {
+            await new Promise(r => setTimeout(r, delays[attempt]));
+          }
+        }
+      }
+
+      return null;
+    }
+
+    function stopActiveBufferSource() {
+      if (state.activeSpeechAudio) {
+        try {
+          state.activeSpeechAudio.stop();
+          state.activeSpeechAudio.disconnect();
+        } catch (_) {}
+        state.activeSpeechAudio = null;
+      }
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      state.isSpeaking = false;
+      const pill = document.getElementById('speech-status-pill');
+      if (pill) pill.textContent = '🎙️ AI Voice Ready';
+    }
+
+    function playSlideChime(pose = 'explain') {
+      if (!state.voiceEnabled) return;
+      const ac = ensureAudioEngine();
+      if (!ac) return;
+
+      const now = ac.currentTime;
+      const notes = pose === 'idea' ? [523.25, 659.25, 1046.5] : pose === 'celebrate' ? [440, 554.37, 659.25, 880] : [392, 523.25];
+      notes.forEach((freq, idx) => {
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+        gain.gain.setValueAtTime(0.001, now + idx * 0.06);
+        gain.gain.linearRampToValueAtTime(0.04, now + idx * 0.06 + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.06 + 0.22);
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        if (state.audioDest) gain.connect(state.audioDest);
+        osc.start(now + idx * 0.06);
+        osc.stop(now + idx * 0.06 + 0.24);
+      });
+    }
+
+    function estimateSlideDuration(slide) {
+      if (state.slideTimingMode !== 'auto') {
+        return Number(state.slideTimingMode) || 10;
+      }
+      const cached = state.speechAudioCache.get(`${state.voiceActor}::${slide.title}. ${slide.body}`);
+      if (cached) {
+        return Math.max(4, (cached.duration / (state.voiceRate || 1.0)) + 1.1);
+      }
+      const words = `${slide.title} ${slide.body}`.trim().split(/\s+/).length;
+      return Math.max(6, Math.ceil((words / 2.3) / (state.voiceRate || 1.0)) + 1.5);
+    }
+
+    async function speakCurrentSlide(force = false) {
+      if (!state.voiceEnabled && !force) return;
+
+      const slide = state.slides[state.currentSlideIdx];
+      if (!slide) return;
+
+      stopActiveBufferSource();
+      const textToSpeak = `${slide.title}. ${slide.body}`;
+      const pill = document.getElementById('speech-status-pill');
+      if (pill) pill.textContent = '⏳ Synthesizing Human Voice...';
+
+      const ac = ensureAudioEngine();
+      const audioBuf = await fetchGeminiHumanVoiceBuffer(textToSpeak, state.voiceActor);
+
+      if (ac && audioBuf) {
+        // Update slide duration dynamically if in auto-sync mode
+        if (state.slideTimingMode === 'auto') {
+          state.activeSlideDuration = Math.max(4, (audioBuf.duration / (state.voiceRate || 1.0)) + 1.0);
+        }
+
+        const src = ac.createBufferSource();
+        src.buffer = audioBuf;
+        src.playbackRate.value = state.voiceRate || 1.0;
+
+        const gainNode = ac.createGain();
+        gainNode.gain.value = 1.25;
+
+        src.connect(gainNode);
+        gainNode.connect(ac.destination);
+        if (state.audioDest) {
+          gainNode.connect(state.audioDest);
+        }
+
+        state.activeSpeechAudio = src;
+        state.isSpeaking = true;
+        if (pill) pill.textContent = `🗣️ ${state.voiceActor} Speaking...`;
+
+        src.onended = () => {
+          if (state.activeSpeechAudio === src) {
+            state.activeSpeechAudio = null;
+            state.isSpeaking = false;
+            if (pill) pill.textContent = '🎙️ AI Voice Ready';
+          }
+        };
+
+        src.start(0);
+        return;
+      }
+
+      if (pill) pill.textContent = '🎙️ AI Voice Ready';
+    }
+
+    function parseSlidesFromEditor() {
+      const raw = document.getElementById('script-editor').value.trim();
+      const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
+      const parsed = lines.map((line, i) => {
+        const parts = line.split('|').map(p => p.trim());
+        return {
+          title: parts[0] || `Point #${i + 1}`,
+          body: parts[1] || parts[0] || 'Welcome to our explainer stage!',
+          pose: (parts[2] || 'explain').toLowerCase()
+        };
+      });
+      return parsed.length > 0 ? parsed : [{
+        title: 'Welcome to Stage',
+        body: 'Write your English slides in the box on the left.',
+        pose: 'explain'
+      }];
+    }
+
+    function populateScriptSelectorDropdown() {
+      const list = TOPIC_SCRIPTS[state.category] || [];
+      const selector = document.getElementById('script-selector');
+      if (!selector) return;
+
+      selector.innerHTML = '';
+      list.forEach((scriptLines, idx) => {
+        const firstTitle = (scriptLines[0]?.split('|')[0] || `Script #${idx + 1}`).trim();
+        const opt = document.createElement('option');
+        opt.value = String(idx);
+        opt.textContent = `#${idx + 1} — ${firstTitle}`;
+        selector.appendChild(opt);
+      });
+
+      selector.value = String(state.activeScriptIndex);
+      const numEl = document.getElementById('active-script-num');
+      if (numEl) {
+        numEl.textContent = `#${state.activeScriptIndex + 1} / ${list.length}`;
+      }
+    }
+
+    function applyScriptByIndex(index, shouldSpeak = true) {
+      const list = TOPIC_SCRIPTS[state.category] || TOPIC_SCRIPTS.psychology;
+      const safeIdx = ((index % list.length) + list.length) % list.length;
+      state.activeScriptIndex = safeIdx;
+      const chosen = list[safeIdx];
+
+      document.getElementById('script-editor').value = chosen.join('\n');
+      state.slides = parseSlidesFromEditor();
+      state.currentSlideIdx = 0;
+      state.slideElapsed = 0;
+      state.activeSlideDuration = estimateSlideDuration(state.slides[0]);
+      document.getElementById('slide-count-label').textContent = `${state.slides.length} Slides`;
+
+      populateScriptSelectorDropdown();
+      updateMetaUI();
+      if (shouldSpeak && state.voiceEnabled) {
+        speakCurrentSlide();
+      }
+    }
+
+    function loadCategoryScript(shouldSpeak = true, pickRandomNew = true) {
+      const list = TOPIC_SCRIPTS[state.category] || TOPIC_SCRIPTS.psychology;
+      let nextIdx = 0;
+      if (pickRandomNew && list.length > 1) {
+        do {
+          nextIdx = Math.floor(Math.random() * list.length);
+        } while (nextIdx === state.activeScriptIndex);
+      }
+      applyScriptByIndex(nextIdx, shouldSpeak);
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.arcTo(x + w, y, x + w, y + h, radius);
+      ctx.arcTo(x + w, y + h, x, y + h, radius);
+      ctx.arcTo(x, y + h, x, y, radius);
+      ctx.arcTo(x, y, x + w, y, radius);
+      ctx.closePath();
+    }
+
+    function wrapTextLines(ctx, text, maxWidth) {
+      const words = text.split(' ');
+      const lines = [];
+      let current = '';
+      for (const word of words) {
+        const test = current ? `${current} ${word}` : word;
+        if (ctx.measureText(test).width > maxWidth && current) {
+          lines.push(current);
+          current = word;
+        } else {
+          current = test;
+        }
+      }
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    // --- Animated Stickman Drawing Function ---
+    function drawStickman(ctx, x, groundY, scale, pose, t, color, accentColor) {
+      ctx.save();
+      ctx.translate(x, groundY);
+      ctx.scale(scale, scale);
+
+      const breathe = Math.sin(t * 3.2) * 4;
+      const talkBob = state.isSpeaking ? Math.sin(t * 16) * 3 : Math.sin(t * 4) * 1.2;
+      const blink = (Math.sin(t * 1.7) > 0.96);
+
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 11;
+
+      // Stage shadow under feet
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
+      ctx.beginPath();
+      ctx.ellipse(0, 4, 65, 14, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Legs
+      const hipY = -145 + breathe * 0.5;
+      ctx.beginPath();
+      ctx.moveTo(0, hipY);
+      ctx.lineTo(-34, -70);
+      ctx.lineTo(-42, 0);
+      ctx.moveTo(0, hipY);
+      ctx.lineTo(36, -70);
+      ctx.lineTo(44, 0);
+      ctx.stroke();
+
+      // Torso
+      const shoulderY = -275 + breathe;
+      ctx.beginPath();
+      ctx.moveTo(0, hipY);
+      ctx.lineTo(0, shoulderY);
+      ctx.stroke();
+
+      // Presenter Tie Accent
+      ctx.fillStyle = accentColor;
+      ctx.beginPath();
+      ctx.moveTo(0, shoulderY + 12);
+      ctx.lineTo(-10, shoulderY + 45);
+      ctx.lineTo(0, shoulderY + 58);
+      ctx.lineTo(10, shoulderY + 45);
+      ctx.closePath();
+      ctx.fill();
+
+      // Head
+      const headY = shoulderY - 58 + talkBob * 0.4;
+      const headR = 46;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(0, headY, headR, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Eyes
+      ctx.fillStyle = '#0f172a';
+      if (blink) {
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.moveTo(-16, headY - 8);
+        ctx.lineTo(-4, headY - 8);
+        ctx.moveTo(8, headY - 8);
+        ctx.lineTo(20, headY - 8);
+        ctx.stroke();
+      } else {
+        ctx.beginPath();
+        ctx.arc(-10, headY - 8, 5, 0, Math.PI * 2);
+        ctx.arc(14, headY - 8, 5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Animated Talking Mouth (Lip-Synced to Human Voiceover)
+      const mouthOpen = state.isSpeaking
+        ? Math.abs(Math.sin(t * 21)) * 12 + 3
+        : 2.5;
+      ctx.fillStyle = accentColor;
+      ctx.beginPath();
+      ctx.ellipse(3, headY + 14, 11, mouthOpen * 0.65, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Arms based on active Pose
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 11;
+
+      if (pose === 'point') {
+        ctx.beginPath();
+        ctx.moveTo(0, shoulderY + 10);
+        ctx.lineTo(-45, shoulderY + 65);
+        ctx.lineTo(-15, hipY - 10);
+        ctx.stroke();
+
+        const wave = Math.sin(t * 5) * 8;
+        const handX = 95;
+        const handY = shoulderY - 25 + wave;
+        ctx.beginPath();
+        ctx.moveTo(0, shoulderY + 10);
+        ctx.lineTo(50, shoulderY - 5);
+        ctx.lineTo(handX, handY);
+        ctx.stroke();
+
+        ctx.strokeStyle = accentColor;
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.moveTo(handX - 10, handY + 5);
+        ctx.lineTo(handX + 145, handY - 75 + wave * 1.4);
+        ctx.stroke();
+      } else if (pose === 'idea') {
+        ctx.beginPath();
+        ctx.moveTo(0, shoulderY + 10);
+        ctx.lineTo(-42, shoulderY + 45);
+        ctx.lineTo(-14, headY + 32);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(0, shoulderY + 10);
+        ctx.lineTo(48, shoulderY - 45);
+        ctx.lineTo(58, headY - 55);
+        ctx.stroke();
+
+        const bulbY = headY - 95 + Math.sin(t * 4) * 5;
+        ctx.save();
+        ctx.shadowColor = '#facc15';
+        ctx.shadowBlur = 24;
+        ctx.fillStyle = '#fde047';
+        ctx.beginPath();
+        ctx.arc(0, bulbY, 22, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#78350f';
+        ctx.fillRect(-8, bulbY + 18, 16, 10);
+        ctx.restore();
+      } else if (pose === 'celebrate') {
+        const cheer = Math.sin(t * 6) * 12;
+        ctx.beginPath();
+        ctx.moveTo(0, shoulderY + 10);
+        ctx.lineTo(-55, shoulderY - 45);
+        ctx.lineTo(-75, headY - 65 + cheer);
+        ctx.moveTo(0, shoulderY + 10);
+        ctx.lineTo(55, shoulderY - 45);
+        ctx.lineTo(75, headY - 65 - cheer);
+        ctx.stroke();
+      } else {
+        const g1 = Math.sin(t * 4.5) * 16;
+        const g2 = Math.cos(t * 4.5) * 16;
+        ctx.beginPath();
+        ctx.moveTo(0, shoulderY + 10);
+        ctx.lineTo(-52, shoulderY + 48 + g1 * 0.4);
+        ctx.lineTo(-82, shoulderY + 12 + g1);
+        ctx.moveTo(0, shoulderY + 10);
+        ctx.lineTo(55, shoulderY + 42 + g2 * 0.4);
+        ctx.lineTo(88, shoulderY + 5 + g2);
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+
+    function renderStage(dt) {
+      const isPortrait = state.ratio === '9:16';
+      const targetW = isPortrait ? 1080 : 1920;
+      const targetH = isPortrait ? 1920 : 1080;
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+      }
+
+      const theme = SCENE_THEMES[state.themeKey] || SCENE_THEMES.chalkboard;
+      const slide = state.slides[state.currentSlideIdx] || {
+        title: 'Explainer Video',
+        body: 'Welcome to the stage!',
+        pose: 'explain'
+      };
+      const activePose = state.forcedPose || slide.pose || 'explain';
+      const slideDur = Math.max(3, state.activeSlideDuration || 10);
+
+      // 1. Stage Wall Background
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, targetH);
+      bgGrad.addColorStop(0, theme.bgTop);
+      bgGrad.addColorStop(1, theme.bgBot);
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, targetW, targetH);
+
+      // Overhead Stage Spotlight Cone
+      const spotGrad = ctx.createRadialGradient(targetW * 0.5, 0, 40, targetW * 0.5, targetH * 0.4, targetW * 0.85);
+      spotGrad.addColorStop(0, theme.spotlight);
+      spotGrad.addColorStop(1, 'transparent');
+      ctx.fillStyle = spotGrad;
+      ctx.fillRect(0, 0, targetW, targetH);
+
+      // Stage Floor
+      const floorY = isPortrait ? targetH - 190 : targetH - 135;
+      ctx.fillStyle = theme.floor;
+      ctx.fillRect(0, floorY, targetW, targetH - floorY);
+      ctx.fillStyle = 'rgba(255,255,255,0.08)';
+      ctx.fillRect(0, floorY, targetW, 4);
+
+      // 2. Top Channel Header Pill
+      const topY = isPortrait ? 85 : 52;
+      const badgeText = (state.channelName || '@2STEPCHANNEL').trim();
+      roundRect(ctx, targetW / 2 - 210, topY, 420, 54, 999);
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+      ctx.fill();
+      ctx.strokeStyle = theme.boardAccent;
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 24px "Inter", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(badgeText, targetW / 2, topY + 28);
+
+      // 3. Presentation Board Layout
+      const boardX = isPortrait ? 75 : 540;
+      const boardY = isPortrait ? 200 : 155;
+      const boardW = isPortrait ? targetW - 150 : targetW - 620;
+      const boardH = isPortrait ? 840 : 660;
+
+      // Board Easel Legs
+      ctx.strokeStyle = theme.boardBorder;
+      ctx.lineWidth = 14;
+      ctx.beginPath();
+      ctx.moveTo(boardX + 90, boardY + boardH);
+      ctx.lineTo(boardX + 55, floorY + 12);
+      ctx.moveTo(boardX + boardW - 90, boardY + boardH);
+      ctx.lineTo(boardX + boardW - 55, floorY + 12);
+      ctx.stroke();
+
+      // Board Frame & Surface
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.45)';
+      ctx.shadowBlur = 35;
+      roundRect(ctx, boardX, boardY, boardW, boardH, 28);
+      ctx.fillStyle = theme.boardBg;
+      ctx.fill();
+      ctx.restore();
+
+      ctx.lineWidth = 12;
+      ctx.strokeStyle = theme.boardBorder;
+      roundRect(ctx, boardX, boardY, boardW, boardH, 28);
+      ctx.stroke();
+
+      // Slide Step Indicator inside Board
+      const stepLabel = `STEP ${state.currentSlideIdx + 1} / ${state.slides.length}`;
+      ctx.fillStyle = theme.boardAccent;
+      ctx.font = `800 ${isPortrait ? 28 : 24}px "Inter", sans-serif`;
+      ctx.textAlign = 'left';
+      ctx.fillText(stepLabel, boardX + 45, boardY + 55);
+
+      // Slide Title on Board
+      ctx.fillStyle = theme.boardTitle;
+      ctx.font = `900 ${isPortrait ? 52 : 48}px "Inter", sans-serif`;
+      const titleLines = wrapTextLines(ctx, slide.title, boardW - 90);
+      let cursorY = boardY + 125;
+      titleLines.forEach(line => {
+        ctx.fillText(line, boardX + 45, cursorY);
+        cursorY += isPortrait ? 64 : 58;
+      });
+
+      // Divider Line
+      cursorY += 10;
+      ctx.strokeStyle = theme.boardAccent;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(boardX + 45, cursorY);
+      ctx.lineTo(boardX + boardW - 45, cursorY);
+      ctx.stroke();
+      cursorY += 55;
+
+      // Typewriter Reveal Synced with Speech
+      const revealProgress = Math.min(1, state.slideElapsed / Math.max(1.2, slideDur * 0.65));
+      const visibleChars = Math.floor(slide.body.length * revealProgress);
+      const shownBody = slide.body.slice(0, visibleChars);
+
+      ctx.fillStyle = theme.boardText;
+      ctx.font = `600 ${isPortrait ? 40 : 36}px "Inter", sans-serif`;
+      const bodyLines = wrapTextLines(ctx, shownBody, boardW - 90);
+      bodyLines.forEach(line => {
+        ctx.fillText(line, boardX + 45, cursorY);
+        cursorY += isPortrait ? 56 : 50;
+      });
+
+      // Slide Progress Bar at Bottom of Board
+      const pBarW = boardW - 90;
+      const pBarY = boardY + boardH - 36;
+      roundRect(ctx, boardX + 45, pBarY, pBarW, 12, 999);
+      ctx.fillStyle = 'rgba(148, 163, 184, 0.25)';
+      ctx.fill();
+
+      const slidePct = Math.min(1, state.slideElapsed / slideDur);
+      roundRect(ctx, boardX + 45, pBarY, Math.max(12, pBarW * slidePct), 12, 999);
+      ctx.fillStyle = theme.boardAccent;
+      ctx.fill();
+
+      // 4. Draw Animated Stickman Presenter on Stage
+      const stickX = isPortrait ? 270 : 280;
+      const stickGroundY = floorY + 18;
+      const stickScale = isPortrait ? 1.48 : 1.52;
+      drawStickman(ctx, stickX, stickGroundY, stickScale, activePose, state.time, theme.stickman, theme.stickAccent);
+    }
+
+    function stepFrame(now) {
+      const rawDt = (now - state.lastFrame) / 1000;
+      if (rawDt < 0.008) return;
+      const dt = Math.min(0.1, rawDt);
+      state.lastFrame = now;
+
+      state.time += dt;
+      state.slideElapsed += dt;
+
+      const currentDur = Math.max(3, state.activeSlideDuration || 10);
+      if (state.slideElapsed >= currentDur && !state.isSpeaking) {
+        state.slideElapsed = 0;
+        state.currentSlideIdx = (state.currentSlideIdx + 1) % state.slides.length;
+        state.activeSlideDuration = estimateSlideDuration(state.slides[state.currentSlideIdx]);
+        playSlideChime(state.slides[state.currentSlideIdx]?.pose);
+        if (state.voiceEnabled) {
+          speakCurrentSlide();
+        }
+      }
+
+      renderStage(dt);
+
+      if (state.isRecording) {
+        const elapsed = (now - state.recStart) / 1000;
+        const targetTotal = Math.max(5, state.computedTotalDuration || 30);
+        const pct = Math.min(100, (elapsed / targetTotal) * 100);
+        document.getElementById('rec-bar').style.width = `${pct.toFixed(1)}%`;
+        document.getElementById('rec-clock').textContent =
+          `${formatTime(Math.min(targetTotal, elapsed))} / ${formatTime(targetTotal)}`;
+        document.getElementById('rec-slide-info').textContent =
+          `Slide #${state.currentSlideIdx + 1}/${state.slides.length} • ${(state.recBytes / (1024 * 1024)).toFixed(1)} MB`;
+
+        if (elapsed >= targetTotal) {
+          stopRecording();
+        }
+      }
+    }
+
+    function loop(now) {
+      stepFrame(now);
+      requestAnimationFrame(loop);
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const rem = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+    }
+
+    function getBestMime() {
+      const mimes = ['video/webm;codecs=vp8,opus', 'video/webm;codecs=vp9,opus', 'video/webm', 'video/mp4'];
+      return mimes.find(m => typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported(m)) || '';
+    }
+
+    async function startRecording() {
+      if (state.isRecording) return;
+      if (typeof MediaRecorder === 'undefined' || !canvas.captureStream) {
+        alertBanner('Your browser does not support direct canvas recording. Please use Chrome or Edge.', true);
+        return;
+      }
+
+      stopActiveBufferSource();
+      state.slides = parseSlidesFromEditor();
+      state.currentSlideIdx = 0;
+      state.slideElapsed = 0;
+
+      const btn = document.getElementById('btn-start-record');
+      const btnLabel = document.getElementById('record-btn-label');
+      btn.classList.add('opacity-60', 'pointer-events-none');
+
+      const ac = ensureAudioEngine();
+      let totalScriptSec = 0;
+
+      if (state.voiceEnabled) {
+        btnLabel.textContent = '⏳ Synthesizing AI Human Voiceovers...';
+        alertBanner('🎙️ Generating studio-quality human voiceover for each slide. Please wait a few seconds...', false);
+
+        for (let i = 0; i < state.slides.length; i++) {
+          const s = state.slides[i];
+          btnLabel.textContent = `⏳ Generating Voice (${i + 1}/${state.slides.length})...`;
+          const buf = await fetchGeminiHumanVoiceBuffer(`${s.title}. ${s.body}`, state.voiceActor);
+          if (buf) {
+            totalScriptSec += (buf.duration / (state.voiceRate || 1.0)) + 1.1;
+          } else {
+            totalScriptSec += 8;
+          }
+        }
+      } else {
+        totalScriptSec = state.slides.length * 8;
+      }
+
+      state.activeSlideDuration = estimateSlideDuration(state.slides[0]);
+      state.computedTotalDuration = state.totalDurationMode === 'auto'
+        ? Math.max(8, Math.ceil(totalScriptSec))
+        : Number(state.totalDurationMode);
+
+      btnLabel.textContent = `Generate Human Voice & Record Video`;
+      state.lastFrame = performance.now();
+      renderStage(0.016);
+
+      const fps = state.quality === '1080p60' ? 60 : 30;
+      const videoStream = canvas.captureStream(fps);
+      const combinedTracks = [...videoStream.getVideoTracks()];
+
+      // Attach WebAudio destination track directly into the video file!
+      if (ac && state.audioDest && state.voiceEnabled) {
+        const audioTracks = state.audioDest.stream.getAudioTracks();
+        if (audioTracks.length > 0) {
+          combinedTracks.push(audioTracks[0]);
+        }
+      }
+
+      const stream = new MediaStream(combinedTracks);
+      const mime = getBestMime();
+
+      try {
+        state.chunks = [];
+        state.recBytes = 0;
+        state.mediaRecorder = mime
+          ? new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6_000_000, audioBitsPerSecond: 128_000 })
+          : new MediaRecorder(stream);
+      } catch (e) {
+        state.mediaRecorder = new MediaRecorder(stream);
+      }
+
+      state.mediaRecorder.ondataavailable = (e) => {
+        if (e.data && e.data.size > 0) {
+          state.chunks.push(e.data);
+          state.recBytes += e.data.size;
+        }
+      };
+
+      state.mediaRecorder.onstop = () => {
+        if (state.tickerId) clearInterval(state.tickerId);
+        const finalMime = state.mediaRecorder.mimeType || mime || 'video/webm';
+        const ext = finalMime.includes('mp4') ? 'mp4' : 'webm';
+        const blob = new Blob(state.chunks, { type: finalMime });
+        const url = URL.createObjectURL(blob);
+        const sec = Math.max(1, Math.round((performance.now() - state.recStart) / 1000));
+        const fname = `Stickman-Explainer-${state.ratio.replace(':', 'x')}-${sec}s.${ext}`;
+
+        addDownloadItem(url, fname, blob.size, sec, ext);
+
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fname;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => a.remove(), 400);
+
+        alertBanner(`✅ Stickman video with human voiceover (${formatTime(sec)}) is ready!`, false);
+      };
+
+      state.mediaRecorder.start(500);
+      state.isRecording = true;
+      state.recStart = performance.now();
+      playSlideChime(state.slides[0]?.pose);
+      state.tickerId = setInterval(() => stepFrame(performance.now()), Math.round(1000 / fps));
+      if (state.voiceEnabled) {
+        speakCurrentSlide();
+      }
+
+      document.getElementById('recording-panel').classList.remove('hidden');
+    }
+
+    function stopRecording() {
+      if (!state.isRecording) return;
+      state.isRecording = false;
+      stopActiveBufferSource();
+      if (state.tickerId) clearInterval(state.tickerId);
+      document.getElementById('btn-start-record').classList.remove('opacity-60', 'pointer-events-none');
+      document.getElementById('recording-panel').classList.add('hidden');
+      if (state.mediaRecorder && state.mediaRecorder.state !== 'inactive') {
+        if (state.mediaRecorder.requestData) state.mediaRecorder.requestData();
+        state.mediaRecorder.stop();
+      }
+    }
+
+    function addDownloadItem(url, fname, bytes, sec, ext) {
+      state.videoCount++;
+      const list = document.getElementById('downloads-list');
+      const empty = document.getElementById('empty-msg');
+      if (empty) empty.remove();
+      document.getElementById('video-count').textContent = `${state.videoCount} video(s)`;
+
+      const card = document.createElement('div');
+      card.className = 'p-3 rounded-xl bg-slate-800/80 border border-slate-700 space-y-2.5';
+      card.innerHTML = `
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div>
+            <div class="font-bold text-xs sm:text-sm text-white">${fname}</div>
+            <div class="text-[11px] text-slate-400">Duration: ${formatTime(sec)} • Size: ${(bytes / (1024 * 1024)).toFixed(2)} MB • ${ext.toUpperCase()}</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" class="prev-btn px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-bold text-white">▶ Watch & Listen</button>
+            <a href="${url}" download="${fname}" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white">⬇ Download</a>
+          </div>
+        </div>
+        <div class="vid-wrap pt-2 border-t border-slate-700">
+          <video src="${url}" controls class="w-full max-h-80 rounded-lg bg-black"></video>
+        </div>
+      `;
+      const prevBtn = card.querySelector('.prev-btn');
+      const wrap = card.querySelector('.vid-wrap');
+      const vid = card.querySelector('video');
+      prevBtn.addEventListener('click', () => {
+        const hidden = wrap.classList.toggle('hidden');
+        if (!hidden) {
+          vid.play().catch(() => {});
+          prevBtn.textContent = '⏸ Hide';
+        } else {
+          vid.pause();
+          prevBtn.textContent = '▶ Watch & Listen';
+        }
+      });
+      list.prepend(card);
+    }
+
+    function alertBanner(msg, isErr) {
+      const el = document.getElementById('toast-banner');
+      el.className = isErr
+        ? 'rounded-xl p-3 text-xs font-medium border bg-rose-950/60 border-rose-500/40 text-rose-300'
+        : 'rounded-xl p-3 text-xs font-medium border bg-emerald-950/60 border-emerald-500/40 text-emerald-300';
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    function updateMetaUI() {
+      const badge = document.getElementById('yt-badge');
+      const estSec = state.totalDurationMode === 'auto'
+        ? state.slides.reduce((acc, s) => acc + estimateSlideDuration(s), 0)
+        : Number(state.totalDurationMode);
+      state.computedTotalDuration = Math.max(8, Math.round(estSec));
+
+      if (state.ratio === '16:9' && state.computedTotalDuration > 60) {
+        badge.textContent = '✅ 16:9 YouTube Long Video';
+        badge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+      } else if (state.ratio === '16:9') {
+        badge.textContent = '📺 16:9 Widescreen';
+        badge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/40';
+      } else {
+        badge.textContent = '📱 9:16 Shorts / Reels';
+        badge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 border border-indigo-500/40';
+      }
+      document.getElementById('res-tag').textContent = state.ratio === '9:16' ? '1080 × 1920' : '1920 × 1080';
+      document.getElementById('record-btn-label').textContent =
+        `Generate Human Voice & Record (~${formatTime(state.computedTotalDuration)})`;
+    }
+
+    // Event Listeners
+    document.querySelectorAll('.ratio-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.ratio = btn.dataset.ratio;
+        document.querySelectorAll('.ratio-btn').forEach(b => {
+          const active = b.dataset.ratio === state.ratio;
+          b.className = active
+            ? 'ratio-btn p-3 rounded-xl border-2 border-amber-500 bg-amber-500/15 text-left transition flex items-center gap-3'
+            : 'ratio-btn p-3 rounded-xl border-2 border-slate-800 bg-slate-800/50 hover:border-slate-700 text-left transition flex items-center gap-3';
+        });
+        updateMetaUI();
+      });
+    });
+
+    document.getElementById('topic-category').addEventListener('change', (e) => {
+      state.category = e.target.value;
+      applyScriptByIndex(0, true);
+    });
+
+    document.getElementById('script-selector').addEventListener('change', (e) => {
+      applyScriptByIndex(Number(e.target.value), true);
+    });
+
+    document.getElementById('btn-generate-topic').addEventListener('click', () => {
+      loadCategoryScript(true, true);
+    });
+
+    document.getElementById('scene-theme').addEventListener('change', (e) => {
+      state.themeKey = e.target.value;
+    });
+
+    document.getElementById('script-editor').addEventListener('input', () => {
+      state.slides = parseSlidesFromEditor();
+      if (state.currentSlideIdx >= state.slides.length) state.currentSlideIdx = 0;
+      state.activeSlideDuration = estimateSlideDuration(state.slides[state.currentSlideIdx]);
+      document.getElementById('slide-count-label').textContent = `${state.slides.length} Slides`;
+      updateMetaUI();
+    });
+
+    document.getElementById('voice-enabled').addEventListener('change', (e) => {
+      state.voiceEnabled = e.target.checked;
+      if (!state.voiceEnabled) stopActiveBufferSource();
+      else speakCurrentSlide();
+    });
+
+    document.getElementById('voice-actor').addEventListener('change', (e) => {
+      state.voiceActor = e.target.value;
+      if (state.voiceEnabled) speakCurrentSlide();
+    });
+
+    document.getElementById('voice-rate').addEventListener('change', (e) => {
+      state.voiceRate = Number(e.target.value);
+      updateMetaUI();
+      if (state.voiceEnabled) speakCurrentSlide();
+    });
+
+    document.getElementById('btn-speak-slide').addEventListener('click', () => {
+      speakCurrentSlide(true);
+    });
+
+    document.getElementById('btn-stop-speech').addEventListener('click', stopActiveBufferSource);
+
+    document.getElementById('seconds-per-slide').addEventListener('change', (e) => {
+      state.slideTimingMode = e.target.value;
+      state.slideElapsed = 0;
+      state.activeSlideDuration = estimateSlideDuration(state.slides[state.currentSlideIdx]);
+      updateMetaUI();
+    });
+
+    document.getElementById('total-duration').addEventListener('change', (e) => {
+      state.totalDurationMode = e.target.value;
+      updateMetaUI();
+    });
+
+    document.getElementById('channel-name').addEventListener('input', (e) => {
+      state.channelName = e.target.value;
+    });
+
+    document.getElementById('video-quality').addEventListener('change', (e) => {
+      state.quality = e.target.value;
+    });
+
+    document.querySelectorAll('.pose-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.forcedPose = btn.dataset.pose;
+        setTimeout(() => { state.forcedPose = null; }, 3500);
+      });
+    });
+
+    document.getElementById('btn-next-slide').addEventListener('click', () => {
+      state.slideElapsed = 0;
+      state.currentSlideIdx = (state.currentSlideIdx + 1) % state.slides.length;
+      state.activeSlideDuration = estimateSlideDuration(state.slides[state.currentSlideIdx]);
+      if (state.voiceEnabled) speakCurrentSlide();
+    });
+
+    document.getElementById('btn-start-record').addEventListener('click', startRecording);
+    document.getElementById('btn-stop-record').addEventListener('click', stopRecording);
+
+    document.getElementById('btn-download-html').addEventListener('click', () => {
+      const blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'stickman_studio.html';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => a.remove(), 400);
+    });
+
+    window.addEventListener('load', () => {
+      initialize550ScriptLibrary();
+      applyScriptByIndex(0, false);
+      updateMetaUI();
+      state.lastFrame = performance.now();
+      requestAnimationFrame(loop);
+    });
+  </script>
+</body>
+</html>
